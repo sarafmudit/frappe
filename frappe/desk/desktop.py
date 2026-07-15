@@ -606,7 +606,9 @@ def get_custom_report_list(module):
 def save_new_widget(doc, page, blocks, new_widgets):
 	widgets = _dict()
 	if new_widgets:
-		widgets = _dict(loads(new_widgets))
+		# frappe auto-parses JSON-looking string args back into objects before this runs,
+		# so `new_widgets` may already be a dict; only `loads` it when it's still a string.
+		widgets = frappe.parse_json(new_widgets)
 
 		if widgets.chart:
 			doc.charts.extend(new_widget(widgets.chart, "Workspace Chart", "charts"))
